@@ -21,6 +21,19 @@ public class OverlayConfig {
     /** How far the fire is lowered, in blocks (0 = vanilla, 0.3 = noticeably lower). */
     public float fireOffsetY = 0.3f;
 
+    /** How far the shield is lowered in each hand (0 = vanilla), at rest and while blocking. */
+    public float shieldRestMain = 0.0f;
+    public float shieldRestOff = 0.0f;
+    public float shieldBlockMain = 0.0f;
+    public float shieldBlockOff = 0.0f;
+
+    /** Hides the blue tint shown while your eyes are underwater. */
+    public boolean waterOverlayHidden = false;
+    /** Hides the dark texture shown while your head is inside a block. */
+    public boolean blockOverlayHidden = false;
+    /** Multiplies the distance fog at the edge of your render distance (1 = vanilla). */
+    public float fogScale = 1.0f;
+
     private static OverlayConfig instance = new OverlayConfig();
 
     public static OverlayConfig get() {

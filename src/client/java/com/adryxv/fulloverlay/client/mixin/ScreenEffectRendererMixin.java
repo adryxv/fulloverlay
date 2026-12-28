@@ -17,6 +17,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ScreenEffectRenderer.class)
 public class ScreenEffectRendererMixin {
 
+    @Inject(method = "submitWater", at = @At("HEAD"), cancellable = true, require = 1)
+    private static void fulloverlay$hideWater(CallbackInfo ci) {
+        if (OverlayConfig.get().waterOverlayHidden) {
+            ci.cancel();
+        }
+    }
+
+    @Inject(method = "submitBlockSprite", at = @At("HEAD"), cancellable = true, require = 1)
+    private static void fulloverlay$hideBlock(CallbackInfo ci) {
+        if (OverlayConfig.get().blockOverlayHidden) {
+            ci.cancel();
+        }
+    }
+
     @Inject(method = "submitFire", at = @At("HEAD"), cancellable = true)
     private static void fulloverlay$lowerFire(PoseStack poseStack, SubmitNodeCollector collector,
                                               TextureAtlasSprite sprite, CallbackInfo ci) {

@@ -1,0 +1,21 @@
+{
+  "key.category.fulloverlay.general": "FullOverlay",
+  "key.fulloverlay.open_settings": "Open settings",
+  "fulloverlay.screen.title": "FullOverlay settings",
+  "fulloverlay.fire.visible": "Fire overlay: shown",
+  "fulloverlay.fire.hidden": "Fire overlay: hidden",
+  "fulloverlay.fire.offset": "Lower fire: %s",
+  "fulloverlay.tab.fire": "Fire",
+  "fulloverlay.tab.shield": "Shield",
+  "fulloverlay.shield.rest": "Preview: at rest",
+  "fulloverlay.shield.blocking": "Preview: blocking",
+  "fulloverlay.shield.main": "Lower main hand: %s",
+  "fulloverlay.shield.off": "Lower off hand: %s",
+  "fulloverlay.tab.effects": "Effects",
+  "fulloverlay.effects.fog": "Fog distance: x%s",
+  "fulloverlay.effects.water.visible": "Underwater tint: shown",
+  "fulloverlay.effects.water.hidden": "Underwater tint: hidden",
+  "fulloverlay.effects.block.visible": "Inside-block overlay: shown",
+  "fulloverlay.effects.block.hidden": "Inside-block overlay: hidden",
+  "fulloverlay.effects.note": "Water/block: visible only when it happens"
+}

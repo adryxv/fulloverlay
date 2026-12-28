@@ -1,0 +1,21 @@
+{
+  "key.category.fulloverlay.general": "FullOverlay",
+  "key.fulloverlay.open_settings": "Abrir ajustes",
+  "fulloverlay.screen.title": "Ajustes de FullOverlay",
+  "fulloverlay.fire.visible": "Fuego en pantalla: visible",
+  "fulloverlay.fire.hidden": "Fuego en pantalla: oculto",
+  "fulloverlay.fire.offset": "Bajar fuego: %s",
+  "fulloverlay.tab.fire": "Fuego",
+  "fulloverlay.tab.shield": "Escudo",
+  "fulloverlay.shield.rest": "Vista: en reposo",
+  "fulloverlay.shield.blocking": "Vista: bloqueando",
+  "fulloverlay.shield.main": "Bajar mano principal: %s",
+  "fulloverlay.shield.off": "Bajar mano secundaria: %s",
+  "fulloverlay.tab.effects": "Efectos",
+  "fulloverlay.effects.fog": "Distancia de niebla: x%s",
+  "fulloverlay.effects.water.visible": "Tinte bajo el agua: visible",
+  "fulloverlay.effects.water.hidden": "Tinte bajo el agua: oculto",
+  "fulloverlay.effects.block.visible": "Overlay dentro de bloque: visible",
+  "fulloverlay.effects.block.hidden": "Overlay dentro de bloque: oculto",
+  "fulloverlay.effects.note": "Agua/bloque: solo se ve al ocurrir"
+}

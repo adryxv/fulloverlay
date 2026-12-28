@@ -3,7 +3,12 @@
 	"package": "com.adryxv.fulloverlay.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"ScreenEffectRendererMixin"
+		"ScreenEffectRendererMixin",
+		"EntityPreviewMixin",
+		"LivingEntityPreviewMixin",
+		"LocalPlayerPreviewMixin",
+		"ItemInHandRendererMixin",
+		"FogRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 0
