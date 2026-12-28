@@ -23,7 +23,7 @@ Screen effects · Fog · First-person items · Vanilla HUD · Custom HUD modules
 FullOverlay is a **client-side Fabric mod** that puts every on-screen overlay under your control. Hide the fire, lower your shield, strip the lava fog, rearrange the HUD, add FPS / CPS / ping counters, all from one settings screen, with no resource pack edits and no paid client.
 
 > [!NOTE]
-> **Work in progress:** This repository currently contains **source code only** — there is no compiled `.jar` release available yet, and the mod may not be usable or fully playable in its current state. Only the fire overlay is implemented so far; everything marked 🛠️ is planned.
+> **Work in progress:** This repository currently contains **source code only**: there is no compiled `.jar` release yet. The fire overlay, shield position, some screen effects, part of the fog options and the in-game settings screen are implemented; everything marked 🛠️ is planned, and 🟡 means partly done.
 
 ---
 
@@ -31,17 +31,17 @@ FullOverlay is a **client-side Fabric mod** that puts every on-screen overlay un
 
 | | Module | What you can do | Status |
 |---|---|---|---|
-| 🔥 | **Fire overlay** | Hide it or lower it by any amount | ✅ Available |
-| 🛡️ | **Shield** | Separate position at rest and while blocking, per hand (hide it at rest, show only a corner when blocking) | 🛠️ Planned |
-| 🌫️ | **Fog** | Remove or reduce normal, lava, water, powder snow, blindness, darkness and Nether fog | 🛠️ Planned |
-| 💥 | **Screen effects** | In-block, underwater, powder snow, pumpkin, portal, world border, vignette, damage flash, camera shake, nausea, totem animation | 🛠️ Planned |
+| 🔥 | **Fire overlay** | Hide it or lower it | ✅ Available |
+| 🛡️ | **Shield** | Separate position at rest and while blocking, for each hand, with a live preview (you do not need to hold a shield) | ✅ Available |
+| 🌫️ | **Fog** | Push the render-distance fog further away. Lava, water, powder snow, blindness, darkness and Nether fog are still planned | 🟡 Partial |
+| 💥 | **Screen effects** | Underwater tint and in-block overlay can be hidden. Powder snow, pumpkin, portal, world border, vignette, damage flash, camera shake, nausea and totem animation are still planned | 🟡 Partial |
 | ✋ | **First person** | Empty hand and held item position | 🛠️ Planned |
 | ❤️ | **Vanilla HUD** | Toggle or move hotbar, hearts, hunger, armor, XP, crosshair, action bar, titles, chat, boss bar, scoreboard, player list, toasts, potion effects | 🛠️ Planned |
 | 📊 | **FPS / CPS / Ping** | Draggable counters | 🛠️ Planned |
 | 🪖 | **Armor HUD** | Durability as `remaining/total`, horizontal or vertical, placed wherever you want. Includes elytra | 🛠️ Planned |
 | ➕ | **Crosshair** | Size, color, thickness, plus an elytra indicator under it | 🛠️ Planned |
 | ⌨️ | **Hotbar keys** | Shows the key bound to each slot. Mouse buttons appear as `M1`, `M2`, `M3`, `M4`, `M5`... | 🛠️ Planned |
-| 🎛️ | **Editor** | In-game settings screen with sliders and toggles, plus a drag-and-drop HUD editor | 🛠️ Planned |
+| 🎛️ | **Editor** | In-game settings screen with sliders, toggles and a live preview ✅. The drag-and-drop HUD editor is still planned | 🟡 Partial |
 
 ---
 
@@ -70,31 +70,55 @@ FullOverlay is **client-only**: it does not need to be installed on the server.
 
 ## ⚙️ Configuration
 
-Settings live in `.minecraft/config/fulloverlay.json`:
+Press **Right Shift** in game to open the settings screen. It has three tabs (**Fire**, **Shield**, **Effects**), and the game behind it shows your changes live. Changes are saved when you close the screen. You can rebind the key in **Options → Controls → Key Binds → FullOverlay**.
+
+Settings are stored in `.minecraft/config/fulloverlay.json`:
 
 ```json
 {
   "fireHidden": false,
-  "fireOffsetY": 0.3
+  "fireOffsetY": 0.3,
+  "shieldRestMain": 0.0,
+  "shieldRestOff": 0.0,
+  "shieldBlockMain": 0.0,
+  "shieldBlockOff": 0.0,
+  "waterOverlayHidden": false,
+  "blockOverlayHidden": false,
+  "fogScale": 1.0
 }
 ```
 
 | Option | Description |
 |---|---|
 | `fireHidden` | `true` hides the on-screen fire completely |
+| `fireOffsetY` | How far the fire is lowered. `0` is vanilla; higher pushes it further down |
+| `shieldRestMain`, `shieldRestOff` | How far the shield is lowered at rest, in the main hand and the off hand. `0` is vanilla, `1` moves it far down |
+| `shieldBlockMain`, `shieldBlockOff` | The same, while blocking |
+| `waterOverlayHidden` | `true` hides the blue tint when your eyes are underwater |
+| `blockOverlayHidden` | `true` hides the dark texture when your head is inside a block |
+| `fogScale` | Multiplies the render-distance fog distance. `1` is vanilla, up to `4` |
+
+> [!TIP]
+> To see the fog, lower your render distance to 4-6 chunks and look at the horizon. If you edit the config file by hand, restart the game.
+
+> [!NOTE]
+> The fog option hooks into a game method that may change between Minecraft versions. If a future update renames it, the rest of the mod keeps working and only the fog slider stops having an effect.
+
+---|---|
+| `fireHidden` | `true` hides the on-screen fire completely |
 | `fireOffsetY` | How far the fire is lowered, in blocks. `0` is vanilla; higher pushes it further down |
 
 > [!TIP]
-> Restart the game after editing the file. An in-game settings screen is on the roadmap.
+> Press `K` in game to change these settings (rebindable in Controls). If you edit the file by hand, restart the game.
 
 ---
 
 ## 🗺️ Roadmap
 
 - [x] **Phase 1**: project setup and fire overlay
-- [ ] **Phase 2**: in-game settings screen with sliders
-- [ ] **Phase 3**: shield position (rest / blocking, per hand)
-- [ ] **Phase 4**: fog and the rest of the screen effects
+- [x] **Phase 2**: in-game settings screen with sliders
+- [x] **Phase 3**: shield position (rest / blocking, per hand)
+- [x] **Phase 4**: fog and the rest of the screen effects
 - [ ] **Phase 5**: HUD modules (FPS, CPS, ping, armor, hotbar keys) and the drag-and-drop editor
 
 ---
@@ -102,7 +126,7 @@ Settings live in `.minecraft/config/fulloverlay.json`:
 ## 🔨 Building from source
 
 ```bash
-git clone [https://github.com/adryxv/fulloverlay.git](https://github.com/adryxv/fulloverlay.git)
+git clone https://github.com/adryxv/fulloverlay.git
 cd fulloverlay
 ./gradlew build
 ```
